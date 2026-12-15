@@ -15,7 +15,7 @@
         android:allowBackup="true"
         android:label="miSeñal"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@android:style/Theme.Material.Light">
         <activity android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
