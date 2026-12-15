@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TabHost xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/tabhost"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TabWidget
+            android:id="@android:id/tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <FrameLayout
+            android:id="@android:id/tabcontent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ScrollView
+                android:id="@+id/tab_signal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:text="Red Móvil e Intensidad"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:padding="8dp"
+                        android:background="#0D47A1"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/tv_operator"
+                        android:text="Cubacel"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:paddingTop="16dp" />
+
+                    <TextView
+                        android:id="@+id/tv_network_type"
+                        android:text="4G LTE"
+                        android:textSize="14sp"
+                        android:paddingTop="4dp" />
+
+                    <TextView
+                        android:id="@+id/tv_connection_state"
+                        android:text="Estado de conexión: Conectada"
+                        android:textSize="14sp"
+                        android:paddingTop="8dp" />
+
+                    <TextView
+                        android:text="Intensidad de señal"
+                        android:textSize="16sp"
+                        android:paddingTop="24dp" />
+
+                    <ProgressBar
+                        android:id="@+id/progress_signal"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:paddingTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_signal_strength"
+                        android:text="Sin señal"
+                        android:textSize="14sp"
+                        android:paddingTop="4dp" />
+
+                    <TextView
+                        android:text="Celda Sirviente"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:paddingTop="32dp" />
+
+                    <TextView
+                        android:id="@+id/tv_cell_id"
+                        android:text="Cell ID: --"
+                        android:paddingTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_lac"
+                        android:text="LAC: --"
+                        android:paddingTop="4dp" />
+
+                    <TextView
+                        android:id="@+id/tv_arfcn"
+                        android:text="Canal (ARFCN): --"
+                        android:paddingTop="4dp" />
+
+                    <TextView
+                        android:text="Bandas 2G: 900MHz (B8)"
+                        android:paddingTop="16dp" />
+
+                    <TextView
+                        android:text="Bandas 3G: 900MHz (B8), 2100MHz (B1)"
+                        android:paddingTop="4dp" />
+
+                    <TextView
+                        android:text="Bandas 4G: 1800MHz (B3), 700MHz (B28), 2100MHz (B1), 900MHz (B8)"
+                        android:paddingTop="4dp" />
+                </LinearLayout>
+            </ScrollView>
+
+            <LinearLayout
+                android:id="@+id/tab_speed"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp"
+                android:gravity="center">
+
+                <TextView
+                    android:text="Test de Velocidad"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btn_test_speed"
+                    android:text="Iniciar Test"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" />
+
+                <TextView
+                    android:id="@+id/tv_speed_result"
+                    android:text="Presiona el botón para comenzar"
+                    android:textSize="16sp"
+                    android:paddingTop="16dp" />
+            </LinearLayout>
+
+        </FrameLayout>
+    </LinearLayout>
+</TabHost>
