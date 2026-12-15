@@ -23,7 +23,8 @@ jobs:
         curl -L -o aapt2-linux.jar https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.1.0-10154469/aapt2-8.1.0-10154469-linux.jar
         unzip -o aapt2-linux.jar aapt2
         chmod +x aapt2
-        curl -L -o r8.jar https://dl.google.com/android/maven2/com/android/tools/r8/8.3.21/r8-8.3.21.jar
+        curl -L -o r8lib.jar https://storage.googleapis.com/r8-releases/raw/8.3.21/r8lib.jar
+        curl -L -o uber-apk-signer.jar https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar
 
         ./aapt2 compile --dir res -o compiled_res.zip
         ./aapt2 link -o app-unsigned.apk -I android.jar --manifest AndroidManifest.xml -R compiled_res.zip --java gen --min-sdk-version 21 --target-sdk-version 29
@@ -32,14 +33,13 @@ jobs:
         javac -source 8 -target 8 -cp android.jar -d classes src/com/misenal/app/MainActivity.java gen/com/misenal/app/R.java
 
         mkdir -p dex
-        java -cp r8.jar com.android.tools.r8.D8 --lib android.jar --min-api 21 --output dex classes/com/misenal/app/*.class
+        java -cp r8lib.jar com.android.tools.r8.D8 --lib android.jar --min-api 21 --output dex classes/com/misenal/app/*.class
 
         zip -j app-unsigned.apk dex/classes.dex
 
-        keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-        jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore debug.keystore -storepass android app-unsigned.apk androiddebugkey
+        java -jar uber-apk-signer.jar --apks app-unsigned.apk --out . --allowResign --overwrite
 
-        mv app-unsigned.apk miSeñal.apk
+        mv app-unsigned-aligned-signed.apk miSeñal.apk
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
