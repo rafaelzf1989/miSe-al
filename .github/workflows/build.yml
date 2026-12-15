@@ -23,7 +23,7 @@ jobs:
         curl -L -o aapt2-linux.jar https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.1.0-10154469/aapt2-8.1.0-10154469-linux.jar
         unzip -o aapt2-linux.jar aapt2
         chmod +x aapt2
-        curl -L -o r8.jar https://repo1.maven.org/maven2/com/android/tools/r8/8.1.56/r8-8.1.56.jar
+        curl -L -o r8.jar https://dl.google.com/android/maven2/com/android/tools/r8/8.3.21/r8-8.3.21.jar
 
         ./aapt2 compile --dir res -o compiled_res.zip
         ./aapt2 link -o app-unsigned.apk -I android.jar --manifest AndroidManifest.xml -R compiled_res.zip --java gen --min-sdk-version 21 --target-sdk-version 29
