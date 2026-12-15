@@ -37,9 +37,9 @@ jobs:
 
         zip -j app-unsigned.apk dex/classes.dex
 
-        java -jar uber-apk-signer.jar --apks app-unsigned.apk --out . --allowResign --overwrite
+        java -jar uber-apk-signer.jar --apks app-unsigned.apk --allowResign --overwrite
 
-        mv app-unsigned-aligned-signed.apk miSeñal.apk
+        mv app-unsigned.apk miSeñal.apk
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
